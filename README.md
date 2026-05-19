@@ -15,17 +15,29 @@ This project improves the DDM (Drift Detection Method) algorithm to detect mean 
 
 ## Project structure
 Streaming-DDM/
+
 ├── R/
+
 │ ├── ddm_normal.R # DDM for mean drift detection
+
 │ ├── ddm_variance.R # DDM for variance drift detection
+
 │ ├── update_mean_only.R # Bayesian update (mean only)
+
 │ ├── update_mean_var.R # Bayesian update (mean + variance)
+
 │ └── update_var_only.R # Bayesian update (variance only)
+
 ├── docs/
+
 │ ├── ddm_normal_guide.pdf
+
 │ ├── bayesian_update_guide.pdf
+
 │ └── project_report.pdf
+
 ├── examples/
+
 └── README.md
 
 
