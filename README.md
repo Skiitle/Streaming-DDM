@@ -1,39 +1,31 @@
-# Streaming-DDM
+# Streaming-DDM (Public)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![R](https://img.shields.io/badge/R-%3E%3D%204.0-blue)](https://www.r-project.org/)
-[![Paper](https://img.shields.io/badge/Paper-结题报告-red)](docs/final_report.pdf)
-
-DDM-based drift detection and Bayesian updating for streaming data. Official implementation for the project *"面向流数据的概率密度更新算法研究"* (2025-2026).
-
----
+Official code for SRTP project "Probability Density Update Algorithm for Streaming Data" (Southeast University, 2024-2025).
 
 ## Overview
 
-We propose a unified framework combining **Drift Detection Method (DDM)** and **Bayesian conjugate priors** for online monitoring of normally distributed streaming data. Inspired by the need for real-time adaptation in data streams (e.g., transaction data, medical monitoring), our method detects sudden drift in distribution parameters and updates posterior estimates incrementally.
+This project improves the DDM (Drift Detection Method) algorithm to detect mean and variance drift in normal distributions for streaming data, with Bayesian posterior updates for real-time parameter estimation.
 
-### Key Contributions
+### Key contributions:
 
-- **Improved DDM for normal distributions** – Extends classical DDM (Gama et al., 2004) to detect mean and variance drift in Gaussian streams.
-- **Bayesian conjugate updating** – Leverages Normal and Normal-Inverse-Gamma priors for efficient posterior updates upon drift detection.
-- **Multi-drift support** – Handles sequential drift events by resetting detection statistics and reusing posterior estimates as new priors.
-- **Visualization tools** – Built-in plotting for tracking drift detection points and posterior parameter evolution.
+- **Algorithm**: Extended DDM from binomial to normal distribution for mean/variance drift detection
+- **Bayesian inference**: Derived conjugate prior updates for posterior mean and variance under normal and inverse-gamma priors
+- **Implementation**: Both batch and point-wise updating strategies in R
+- **Validation**: Simulation experiments demonstrating successful drift detection and parameter recovery under sudden drift scenarios
 
----
-
-## Repository Structure
+## Project structure
 Streaming-DDM/
 ├── R/
 │ ├── ddm_normal.R # DDM for mean drift detection
 │ ├── ddm_variance.R # DDM for variance drift detection
-│ ├── update_mean_only.R # Bayesian update (mean only, fixed variance)
+│ ├── update_mean_only.R # Bayesian update (mean only)
 │ ├── update_mean_var.R # Bayesian update (mean + variance)
 │ └── update_var_only.R # Bayesian update (variance only)
 ├── docs/
-│ ├── ddm_normal_guide.pdf # Algorithm documentation (in Chinese)
+│ ├── ddm_normal_guide.pdf
 │ ├── bayesian_update_guide.pdf
-│ └── final_report.pdf # Project conclusion report
-├── examples/ # Usage examples and visualizations
+│ └── project_report.pdf
+├── examples/
 └── README.md
 
 
@@ -46,8 +38,9 @@ Streaming-DDM/
 ```r
 install.packages(c("R6", "ggplot2", "gridExtra"))
 ```
-Mean Drift Detection
 
+### Mean Drift Detection
+```
 source("R/ddm_normal.R")
 
 set.seed(13)
@@ -62,3 +55,16 @@ for (x in data_stream) {
     break
   }
 }
+```
+
+### Bayesian Update
+```
+source("R/update_mean_only.R")
+
+processor <- BayesianDDM$new()
+processor$process_stream(data_stream)
+processor$plot()
+```
+
+### License
+MIT
