@@ -80,3 +80,11 @@ processor$plot()
 
 ### License
 MIT
+
+## Demo
+
+Run `update_mean_only.R` to see the algorithm in action:
+
+<img width="478" height="589" alt="Image" src="https://github.com/user-attachments/assets/fafb55d7-246e-4c84-bf8e-45040da5732b" />
+
+*Figure: Mean shift detection (red/warning, blue/drift) with sequential Bayesian posterior updates (green).*
